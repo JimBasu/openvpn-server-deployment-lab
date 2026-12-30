@@ -84,27 +84,37 @@ Configured and saved the following IPv4 rules to `/etc/iptables/rules.v4`:
 ### 1. Initial Server Startup & Socket Binding
 Confirmed clean daemon startup (`Initialization Sequence Completed`), privilege drop to `nobody`/`nogroup`, `tun0` creation on `10.8.0.1/24`, and active UDP socket binding on `0.0.0.0:1194`.
 
-![Kali OpenVPN server initialization, tun0 interface, and UDP 1194 listener](screenshots/01-server-startup.png)
+
+<img width="804" height="628" alt="image" src="https://github.com/user-attachments/assets/53f8f658-0dff-4a5c-8c36-d8ef126fe6d8" />
+
 
 ### 2. Windows Client Tunnel Establishment
 Imported `client1.ovpn` into OpenVPN Connect on Windows 11. The client connected to `192.168.133.131` over `1194 / UDP` and received private tunnel IP `10.8.0.2`. *(Note: OpenVPN Connect labels the remote endpoint field "Server Public IP" even when connecting to a private lab address.)*
 
-![OpenVPN Connect showing active connection to 192.168.133.131 with assigned IP 10.8.0.2](screenshots/02-client-connected.png)
+
+<img width="979" height="638" alt="image" src="https://github.com/user-attachments/assets/074dd591-43e6-4490-b6eb-c3302a755ca3" />
+
 
 ### 3. Cryptographic Handshake & Control-Channel Inspection
 Inspected `journalctl -u openvpn@server` to confirm mutual certificate authentication for `client1`, `TLSv1.3` (`TLS_AES_256_GCM_SHA384`), hybrid `X25519MLKEM768` key agreement, `PUSH_REPLY` routing/DNS directives, and `AES-256-GCM` data-channel negotiation.
 
-![Server journalctl output confirming TLS 1.3, X25519MLKEM768 key agreement, PUSH_REPLY, and AES-256-GCM cipher](screenshots/03-handshake-encryption.png)
+
+<img width="940" height="482" alt="image" src="https://github.com/user-attachments/assets/65f4716b-1716-4a97-91b1-6d1a68ddbaed" />
+
 
 ### 4. End-to-End Encrypted Tunnel Connectivity
 Verified `client1.ovpn` (`5,005` bytes) on the Windows host and ran `ping -n 3 10.8.0.1` both **before and after** rebooting Kali. Both runs achieved `0%` packet loss, `1ms` average latency, and `TTL=64` (confirming ICMP replies originated directly from the Linux guest across `tun0`).
 
-![PowerShell output verifying client1.ovpn file size and pre-/post-reboot ICMP replies from 10.8.0.1](screenshots/04-ping-verification.png)
+
+<img width="788" height="383" alt="image" src="https://github.com/user-attachments/assets/b8bddee5-2b74-4b10-84df-d80d4d490ca8" />
+
 
 ### 5. Post-Reboot Persistence Check
 After a full VM reboot (`sudo reboot`), verified that `openvpn@server` and `netfilter-persistent` both started automatically as `active`, `tun0` came back up on `10.8.0.1/24`, `net.ipv4.ip_forward = 1` persisted, and all four `iptables` rules reloaded without manual intervention.
 
-![Post-reboot verification showing active services, tun0, IP forwarding, and reloaded iptables rules](screenshots/05-post-reboot-persistence.png)
+
+<img width="615" height="985" alt="image" src="https://github.com/user-attachments/assets/43f2c987-7205-4f89-9af7-dd7bc266a4e9" />
+
 
 ---
 
