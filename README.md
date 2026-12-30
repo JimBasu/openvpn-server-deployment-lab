@@ -99,7 +99,8 @@ Imported `client1.ovpn` into OpenVPN Connect on Windows 11. The client connected
 Inspected `journalctl -u openvpn@server` to confirm mutual certificate authentication for `client1`, `TLSv1.3` (`TLS_AES_256_GCM_SHA384`), hybrid `X25519MLKEM768` key agreement, `PUSH_REPLY` routing/DNS directives, and `AES-256-GCM` data-channel negotiation.
 
 
-<img width="940" height="482" alt="image" src="https://github.com/user-attachments/assets/65f4716b-1716-4a97-91b1-6d1a68ddbaed" />
+<img width="940" height="482" alt="image" src="https://github.com/user-attachments/assets/d82d463f-6f47-46ea-b629-d0642d85a4db" />
+
 
 
 ### 4. End-to-End Encrypted Tunnel Connectivity
